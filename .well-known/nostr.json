@@ -1,0 +1,12 @@
+{
+  "names": {
+    "krypto.anarch": "34df74b6822225600bb5ced1e8d3de685a27ec96f7c8a7dad8315b003b30646c"
+  },
+  "relays": {
+    "34df74b6822225600bb5ced1e8d3de685a27ec96f7c8a7dad8315b003b30646c": [
+      "wss://relay.primal.net",
+      "wss://relay.damus.io",
+      "wss://nos.lol"
+    ]
+  }
+}

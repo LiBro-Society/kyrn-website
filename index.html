@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-prelaunch="true">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kyrn: Make social personal again</title>
+  <meta name="description" content="Kyrn drops 2027-01-01 00:00 UTC. Open source Android social app with zero ads and no sign up." />
+  <meta name="theme-color" content="#06090D" />
+  <link rel="icon" type="image/svg+xml" href="assets/kyrn-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/kyrn-icon-512.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyrn.app/" />
+  <meta property="og:title" content="Kyrn: Make social personal again" />
+  <meta property="og:description" content="Dropping 2027-01-01 00:00 UTC. Zero ads, no sign up, pure MPL-2.0 open source." />
+  <meta property="og:image" content="https://kyrn.app/assets/og-preview.png" />
+
+  <style>
+    :root {
+      --bg: #05080D;
+      --surface: rgba(11, 16, 23, 0.82);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F4F8FC;
+      --text-2: #9AA8B8;
+      --gold: #F6D578;
+      --mint: #49EACB;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background:
+        radial-gradient(640px 460px at 50% 10%, rgba(227, 27, 27, 0.16) 0%, transparent 72%),
+        radial-gradient(640px 480px at 50% 95%, rgba(73, 234, 203, 0.09) 0%, transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .gh-link:active { transform: scale(0.98); }
+
+    .drop-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 213, 120, 0.28);
+      background: #070A0F;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.82), 0 0 80px rgba(227, 27, 27, 0.16);
+    }
+
+    .poster-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 13.5;
+      overflow: hidden;
+      background: #05070B;
+    }
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .poster-top-fade {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(5, 8, 13, 0.78), transparent);
+    }
+    .poster-bot-fade {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 62%;
+      background: linear-gradient(to top, #070A0F 12%, rgba(7, 10, 15, 0.86) 52%, transparent 100%);
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 999px;
+      background: rgba(6, 9, 13, 0.76);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .brand-chip img { width: 22px; height: 22px; border-radius: 6px; }
+    .drop-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 16, 22, 0.82);
+      border: 1px solid rgba(246, 213, 120, 0.55);
+      color: #FFF0BE;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      margin-top: -156px;
+      padding: 0 22px 24px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+    }
+    .gold { color: var(--gold); }
+    .sub {
+      font-size: 14px;
+      color: #C7D4E3;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .cd-cell {
+      padding: 13px 8px 11px;
+      border-radius: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .cd-num {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .cd-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+
+    .status-line {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+    .status-line strong { color: var(--mint); }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .gh-link:hover {
+      background: rgba(73, 234, 203, 0.12);
+      border-color: rgba(73, 234, 203, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="drop-card">
+    <div class="poster-wrap">
+      <img src="assets/drop-2026.jpg" alt="Kyrn 2026 New Year poster" />
+      <div class="poster-top-fade"></div>
+      <div class="poster-bot-fade"></div>
+      <div class="top-bar">
+        <div class="brand-chip">
+          <img src="assets/kyrn-icon.svg" alt="Kyrn" />
+          <span>Kyrn</span>
+        </div>
+        <div class="drop-pill">New Year drop</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1>Make social<br /><span class="gold">personal</span> again</h1>
+      <p class="sub">Leave ragebait, ads &amp; pesky sign ups in 2026</p>
+
+      <div class="countdown" aria-label="Countdown to 2027-01-01 00:00 UTC">
+        <div class="cd-cell">
+          <div class="cd-num" id="cdH">--</div>
+          <div class="cd-lbl">Hours</div>
+        </div>
+        <div class="cd-cell">
+          <div class="cd-num" id="cdM">--</div>
+          <div class="cd-lbl">Minutes</div>
+        </div>
+        <div class="cd-cell">
+          <div class="cd-num" id="cdS">--</div>
+          <div class="cd-lbl">Seconds</div>
+        </div>
+      </div>
+
+      <p class="status-line" id="statusLine">Dropping <strong>2027-01-01 00:00 UTC</strong> · Open source Android</p>
+
+      <a class="gh-link" href="https://github.com/LiBro-Society/kyrn-android" target="_blank" rel="noopener">
+        GitHub · LiBro-Society/kyrn-android
+      </a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const targetMs = Date.UTC(2027, 0, 1, 0, 0, 0);
+      const hEl = document.getElementById('cdH');
+      const mEl = document.getElementById('cdM');
+      const sEl = document.getElementById('cdS');
+      const statusLine = document.getElementById('statusLine');
+      let pollTimer = null;
+
+      function pad(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+      function pollForLiveSite() {
+        fetch('/?_t=' + Date.now(), { cache: 'no-store' })
+          .then((r) => r.ok ? r.text() : '')
+          .then((html) => {
+            if (html && html.indexOf('data-prelaunch="true"') === -1 && html.indexOf('heroVideo') !== -1) {
+              clearInterval(pollTimer);
+              window.location.replace('/?live=2027');
+            }
+          })
+          .catch(() => {});
+      }
+
+      function tick() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          hEl.textContent = '00';
+          mEl.textContent = '00';
+          sEl.textContent = '00';
+          statusLine.innerHTML = '<strong>Welcome to 2027</strong> · Loading live site...';
+          if (!pollTimer) {
+            pollTimer = setInterval(pollForLiveSite, 15000);
+            setTimeout(pollForLiveSite, 10000);
+          }
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        hEl.textContent = pad(hrs);
+        mEl.textContent = pad(mins);
+        sEl.textContent = pad(secs);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
